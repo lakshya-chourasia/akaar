@@ -99,7 +99,7 @@ export const SuccessScreen: React.FC<SuccessScreenProps> = ({
   };
 
   const handleCopySummary = async () => {
-    const summary = `Order ${receipt.orderId} confirmed · Paid ${formatINR(
+    const summary = `Order ${receipt.orderId} confirmed · ${receipt.paymentMethodType === 'cod' ? 'Due on delivery' : 'Paid'} ${formatINR(
       receipt.totals.amountPayable
     )} via ${receipt.paymentMethodLabel} · Est. delivery ${receipt.estimatedDelivery}`;
 

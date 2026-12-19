@@ -1,25 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { LayoutGrid, Menu, ShoppingBag, Tag, User as UserIcon, X } from 'lucide-react';
-import type { User } from 'firebase/auth';
-import type { ScreenId, UserProfile } from '../types/store';
+import { LayoutGrid, Menu, ShoppingBag, Tag, X } from 'lucide-react';
+import type { ScreenId } from '../types/store';
 import { PWAInstallButton } from './AndroidPwaControls';
 
 interface HeaderAndRailProps {
   activeScreen: ScreenId;
   bagCount: number;
-  user: User | null;
-  profile: UserProfile | null;
   onNavigate: (screen: ScreenId) => void;
-  onOpenAccount: () => void;
 }
 
 export const HeaderAndRail: React.FC<HeaderAndRailProps> = ({
   activeScreen,
   bagCount,
-  user,
-  profile,
   onNavigate,
-  onOpenAccount,
 }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -37,10 +30,6 @@ export const HeaderAndRail: React.FC<HeaderAndRailProps> = ({
     onNavigate(screen);
   };
 
-  const displayName =
-    profile?.displayName || user?.displayName || user?.email?.split('@')[0] || '';
-  const shortFirstName = displayName ? displayName.split(' ')[0] : '';
-  const initials = displayName ? displayName.charAt(0).toUpperCase() : '';
 
   return (
     <>
@@ -90,42 +79,7 @@ export const HeaderAndRail: React.FC<HeaderAndRailProps> = ({
             </button>
           </nav>
 
-          {/* Zone 3: Single Account Trigger + Single Bag Action + Mobile Side Menu Trigger */}
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={onOpenAccount}
-              data-testid="header-account-button"
-              aria-label={user ? `Open account for ${displayName}` : 'Sign in or create account'}
-              className={`inline-flex items-center gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer min-h-[44px] active:scale-[0.98] ${
-                user
-                  ? 'bg-white border-[#191914] text-[#191914] hover:bg-[#E1FA5A]'
-                  : 'bg-transparent border-[#98978E] text-[#191914] hover:bg-[#E1FA5A]'
-              }`}
-            >
-              {user ? (
-                <>
-                  {user.photoURL ? (
-                    <img
-                      src={user.photoURL}
-                      alt=""
-                      className="w-6 h-6 rounded-full object-cover border border-[#191914] shrink-0"
-                    />
-                  ) : (
-                    <span className="w-6 h-6 rounded-full bg-[#E1FA5A] border border-[#191914] text-[#191914] font-display font-black text-xs flex items-center justify-center shrink-0">
-                      {initials}
-                    </span>
-                  )}
-                  <span className="hidden sm:inline max-w-[100px] truncate">{shortFirstName}</span>
-                </>
-              ) : (
-                <>
-                  <UserIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span className="hidden sm:inline">Sign In</span>
-                </>
-              )}
-            </button>
-
             <button
               type="button"
               onClick={() => onNavigate('bag')}
@@ -195,38 +149,6 @@ export const HeaderAndRail: React.FC<HeaderAndRailProps> = ({
                   <X className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
-
-              {/* Mobile Account Summary */}
-              <button
-                type="button"
-                onClick={() => {
-                  setDrawerOpen(false);
-                  onOpenAccount();
-                }}
-                className="w-full p-3.5 rounded-2xl bg-white border border-[#CBC9BE] hover:border-[#191914] flex items-center gap-3 text-left transition-colors cursor-pointer min-h-[56px]"
-              >
-                {user ? (
-                  <>
-                    <span className="w-9 h-9 rounded-full bg-[#E1FA5A] border border-[#191914] font-display font-black text-sm text-[#191914] flex items-center justify-center shrink-0">
-                      {initials}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold text-[#191914] truncate">{displayName}</p>
-                      <p className="text-xs text-[#595951] truncate">{user.email}</p>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <span className="w-9 h-9 rounded-full bg-[#EFECE0] border border-[#CBC9BE] flex items-center justify-center shrink-0">
-                      <UserIcon className="w-4 h-4 text-[#191914]" aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold text-[#191914]">Sign In / Create Account</p>
-                      <p className="text-xs text-[#595951]">Gmail or Email &amp; Details</p>
-                    </div>
-                  </>
-                )}
-              </button>
 
               <nav aria-label="Mobile menu" className="space-y-2.5">
                 <button
