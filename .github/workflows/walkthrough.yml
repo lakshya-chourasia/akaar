@@ -1,0 +1,36 @@
+name: Storefront walkthrough
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/walkthrough.yml', 'walkthrough.mjs']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun test src/utils
+      - run: bun run build
+      - name: Capture guest checkout
+        run: |
+          bun add -d playwright
+          bunx playwright install --with-deps chromium
+          bun run preview --host 127.0.0.1 --port 4173 &
+          curl --retry 12 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:4173/ >/dev/null
+          APP_URL=http://127.0.0.1:4173 node walkthrough.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Aakaar-walkthrough
+          path: media/
+      - run: bun run lint
