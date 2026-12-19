@@ -1,6 +1,6 @@
 # Aakaar · Precision Objects & Studio Hardware
 
-[Storefront on AI Studio](https://aakaar-precision-objects-studio-hardware.ai.studio/) · [Source](https://github.com/lakshya-chourasia/akaar)
+[Live store](https://lakshya-chourasia.github.io/akaar/) · [Source](https://github.com/lakshya-chourasia/akaar)
 
 A responsive checkout prototype for Quickeee by Lakshya Chourasia. Fourteen objects span audio, lighting and everyday desk tools. Choose a finish, edit quantities, compare offers, select delivery and complete a simulated payment. Use fictional details only.
 
@@ -18,7 +18,7 @@ Open http://localhost:3000. The guest shopping flow needs no secrets. The storef
     bun run build
     bun run preview
 
-The lint script runs TypeScript. Vite builds a static dist directory for deployment at the origin root. The PWA uses root-relative paths. Test in a fresh browser profile to avoid older service workers and saved bags.
+The lint script runs TypeScript. Vite builds a static dist directory for deployment at the origin root. For GitHub Pages use PAGES_BASE=/akaar/ bun run build. Test in a fresh browser profile to avoid older service workers and saved bags.
 
 ## A walkthrough with checkable totals
 
