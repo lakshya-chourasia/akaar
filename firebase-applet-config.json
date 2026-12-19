@@ -1,12 +1,12 @@
 {
-  "projectId": "isometric-circlet-t07pf",
-  "appId": "1:357834713734:web:90ea3aa91c4ddb2047ff07",
-  "apiKey": "AIzaSyDi8-aA90zHsnGRuCMJhL7dApcXBzijBzo",
-  "authDomain": "isometric-circlet-t07pf.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-aakaarprecisiono-b85ffce5-baee-48d6-8201-060278557342",
-  "storageBucket": "isometric-circlet-t07pf.firebasestorage.app",
-  "messagingSenderId": "357834713734",
+  "projectId": "",
+  "appId": "",
+  "apiKey": "",
+  "authDomain": "",
+  "firestoreDatabaseId": "",
+  "storageBucket": "",
+  "messagingSenderId": "",
   "measurementId": "",
-  "oAuthClientId": "357834713734-ha6j4okac2os16ofui0q938261ag6bb9.apps.googleusercontent.com",
+  "oAuthClientId": "",
   "recaptchaSiteKey": ""
 }
