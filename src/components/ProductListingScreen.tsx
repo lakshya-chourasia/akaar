@@ -273,23 +273,58 @@ export const ProductListingScreen: React.FC<ProductListingScreenProps> = ({
           <span className="font-mono text-[8px] font-bold leading-tight uppercase">Off</span>
         </div>
 
-        <div className="lg:col-span-6 p-5 sm:p-7 sm:pr-24 lg:pr-8 flex flex-col justify-center gap-5 text-[#191914]">
+        <div className="lg:col-span-6 hero-halftone relative p-5 sm:p-7 sm:pr-24 lg:px-9 lg:py-8 flex flex-col justify-center gap-6 text-[#191914]">
+          {/* Subtle architectural registration marks */}
+          <span
+            aria-hidden="true"
+            className="hidden sm:block pointer-events-none absolute top-3.5 left-3.5 w-2.5 h-2.5 border-t border-l border-[#191914]/30"
+          />
+          <span
+            aria-hidden="true"
+            className="hidden sm:block pointer-events-none absolute bottom-3.5 left-3.5 w-2.5 h-2.5 border-b border-l border-[#191914]/30"
+          />
+
           <h1
-            className="font-display font-black uppercase text-[#191914] tracking-[-0.05em] leading-[0.88]"
-            style={{ fontSize: 'clamp(2.15rem, 4.3vw, 3.85rem)', textWrap: 'balance' }}
+            className="text-[#191914]"
+            style={{ fontSize: 'clamp(2.15rem, 4.4vw, 3.95rem)', lineHeight: 0.94 }}
           >
-            Tactile <br className="hidden sm:inline" />
-            objects for <br className="hidden sm:inline" />
-            quieter rooms<span className="text-[#F8F6EF]">.</span>
+            <span className="block font-display font-black tracking-[-0.045em]">
+              Tactile
+            </span>
+            <span className="flex items-center gap-3 sm:gap-4 my-0.5 sm:my-1">
+              <span className="font-editorial italic font-medium text-[#F8F6EF] tracking-[-0.02em] whitespace-nowrap drop-shadow-[0_1px_0_rgba(25,25,20,0.14)]">
+                objects for
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-[1.5px] flex-1 max-w-[92px] sm:max-w-[140px] bg-[#191914]/30 mt-1.5"
+              />
+            </span>
+            <span className="flex flex-wrap items-baseline gap-x-[0.22em] font-display font-black tracking-[-0.03em]">
+              <span>quieter</span>
+              <span className="inline-flex items-baseline whitespace-nowrap">
+                <span className="relative inline-block">
+                  <span className="relative z-10">rooms</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 right-0 -bottom-[0.07em] h-[0.13em] bg-[#E1FA5A] z-0"
+                  />
+                </span>
+                <span className="text-[#F8F6EF]">.</span>
+              </span>
+            </span>
           </h1>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <a
               href="#catalog-grid"
-              className="inline-flex items-center gap-2 px-4.5 py-2.5 bg-[#F8F6EF] hover:bg-[#E1FA5A] text-[#191914] text-xs sm:text-sm font-bold rounded-full transition-all hover:-translate-y-0.5 hover:shadow-[0_2px_0_#191914] whitespace-nowrap shrink-0 min-h-[44px]"
+              className="group inline-flex items-center gap-2.5 px-5 py-2.5 bg-[#F8F6EF] hover:bg-[#E1FA5A] text-[#191914] border border-[#191914] shadow-[3px_3px_0_#191914] hover:shadow-[1px_1px_0_#191914] hover:translate-x-[2px] hover:translate-y-[2px] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none text-xs sm:text-sm font-bold rounded-full transition-all duration-150 whitespace-nowrap shrink-0 min-h-[44px]"
             >
               <span>Browse 14 Objects</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight
+                className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>

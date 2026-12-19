@@ -2,6 +2,7 @@
 
 @theme {
   --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: "Fraunces", Georgia, serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --color-paper: #F8F6EF;
@@ -61,6 +62,8 @@
 
 .hero-halftone {
   background-color: #FF5030;
+  background-image: radial-gradient(rgba(25, 25, 20, 0.085) 1px, transparent 1px);
+  background-size: 14px 14px;
 }
 
 .vinyl-ring-mark {
