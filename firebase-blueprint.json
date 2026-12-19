@@ -1,0 +1,202 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated shopper profile with contact details, saved preferences, wishlist, bag items, and delivery addresses.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the account owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Full display name entered during signup or from Google profile."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Primary account email address."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "10-digit Indian mobile number or formatted phone."
+        },
+        "preferredCity": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Shopper preferred delivery city."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Profile avatar URL from Google provider or empty string."
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["google", "password"],
+          "description": "Authentication method used to create or sign into the profile."
+        },
+        "wishlistIds": {
+          "type": "array",
+          "description": "Bounded list of product IDs saved by the shopper (max 20)."
+        },
+        "bagItems": {
+          "type": "array",
+          "description": "Bounded list of synced bag item objects (max 30)."
+        },
+        "addresses": {
+          "type": "array",
+          "description": "Bounded list of saved Indian delivery address objects (max 10)."
+        },
+        "selectedAddressId": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "ID of the currently selected delivery address."
+        },
+        "lastPaymentMethod": {
+          "type": "string",
+          "enum": ["upi", "card", "netbanking", "cod"],
+          "description": "Most recently selected checkout payment method."
+        },
+        "deliverySlot": {
+          "type": "string",
+          "enum": ["standard", "express", "evening"],
+          "description": "Selected delivery speed or evening slot."
+        },
+        "appliedCouponCode": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Currently active promotional coupon code, or empty string."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "phone",
+        "preferredCity",
+        "photoURL",
+        "authProvider",
+        "wishlistIds",
+        "bagItems",
+        "addresses",
+        "selectedAddressId",
+        "lastPaymentMethod",
+        "deliverySlot",
+        "appliedCouponCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserOrder": {
+      "title": "UserOrder",
+      "description": "Immutable simulated order receipt stored under a signed-in user's account.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Generated order identifier."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["success", "failed"],
+          "description": "Simulated checkout outcome."
+        },
+        "placedAtIso": {
+          "type": "string",
+          "maxLength": 48,
+          "description": "ISO timestamp of simulated payment submission."
+        },
+        "estimatedDelivery": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Human-readable estimated delivery window."
+        },
+        "deliverySlotLabel": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Selected courier speed label."
+        },
+        "paymentMethodLabel": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Masked payment instrument label."
+        },
+        "amountPayable": {
+          "type": "number",
+          "description": "Final order amount in INR."
+        },
+        "itemCount": {
+          "type": "number",
+          "description": "Total units in the order."
+        },
+        "appliedCouponCode": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Coupon code applied or empty string."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded summary list of purchased line items (max 30)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of order record creation."
+        }
+      },
+      "required": [
+        "uid",
+        "orderId",
+        "status",
+        "placedAtIso",
+        "estimatedDelivery",
+        "deliverySlotLabel",
+        "paymentMethodLabel",
+        "amountPayable",
+        "itemCount",
+        "appliedCouponCode",
+        "items",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private shopper profile document storing name, contact details, synced wishlist, bag, and saved addresses."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/UserOrder" },
+      "description": "Order receipt history owned strictly by the parent user."
+    }
+  }
+}

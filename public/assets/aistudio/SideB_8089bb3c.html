@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en-IN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Side B — Independent vinyl</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f8f6ef;--red:#ff5030;--black:#191914;--rule:#cbc9be;--lime:#e1fa5a}
+body{background:var(--paper);color:var(--black);margin:0 auto;max-width:1520px;font:16px Arial,sans-serif;padding:0 4% 70px}
+button,input,select{font:inherit;color:inherit;border:none;background:none;min-height:44px;border-radius:8px;padding:0 16px;max-width:100%}
+input,select{border:1px solid var(--rule);background:#fff}
+button,select,summary{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;transition:.18s}
+button:hover{transform:translateY(-2px);box-shadow:0 2px currentColor}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:3px solid #3159e0;outline-offset:3px}
+h1:focus{outline:none}
+header,.row,.logo,nav,.search,#filters,.line{display:flex;align-items:center}
+header{height:86px;gap:26px}
+nav{margin-right:auto}
+.on{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:6px}
+.logo{font-size:34px;font-weight:1000;letter-spacing:-2.5px;padding:0}
+i,.disc,.check{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#141410}
+i{width:38px;background:radial-gradient(circle,var(--paper) 5%,var(--red) 6% 22%,black 23% 43%,#555 44% 46%,black 47% 55%,#666 56% 58%,black 59%)}
+.dark,.outline,.white,#filters button{border-radius:40px;padding:0 21px}
+.dark,#filters [aria-pressed=true]{background:var(--black);color:white}
+.white{background:var(--paper);color:black}
+.dark b{background:var(--lime);color:black;border-radius:50%;min-width:22px;line-height:22px}
+.outline,#filters button{border:1px solid #98978e}
+.outline:hover{background:var(--lime)}
+.mobile{display:none}
+.hero{isolation:isolate;position:relative;overflow:hidden;border-radius:18px;background:var(--red);padding:3% 4%;color:#141410}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:repeating-linear-gradient(114deg,transparent 0 3px,#00000006 3px 4px)}
+small{font: bold 12px monospace;letter-spacing:1.3px;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(42px,5vw,78px);line-height:1;letter-spacing:-.065em;margin:18px 0 32px}
+.hero h1{font:1000 clamp(58px,8.35vw,125px)/.84 'Arial Black',Arial,sans-serif;text-transform:uppercase;letter-spacing:-.085em;transform:scaleX(.87);transform-origin:left;margin:2% 0 2.6%;-webkit-text-stroke:.025em}
+.hero h1 span{color:var(--paper)}
+.disc{position:absolute;width:54%;right:-1%;top:50%;transform:translateY(-50%) rotate(-16deg);box-shadow:-12px 18px 24px #3e100970,inset 0 0 0 4px black,inset 0 0 0 6px #555;z-index:-1;background:repeating-radial-gradient(closest-side,#0004 0 1px,#ffffff15 1px 2px,#0004 2px 3px),repeating-conic-gradient(#070707,#242424 22deg,#666 38deg,#222 51deg,#090909 72deg,#121212 125deg,#333 146deg,#090909 180deg)}
+.disc:before{content:"";position:absolute;inset:9%;border:4px solid #0009;border-radius:50%;outline:2px solid #0009;outline-offset:4vw}
+.disc div{display:grid;align-content:center;text-align:center;background:radial-gradient(closest-side,var(--red) 4%,#171711 4.5% 6%,transparent 6.5% 89%,#171711 90% 91%,transparent 92%),var(--paper);width:35%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 12px #111;font:bold min(4vw,62px) Arial;letter-spacing:-.09em;padding-bottom:6%}
+.disc small{position:absolute;top:55%;left:0;width:100%;font-size:min(.8vw,13px)}
+.sticker{position:absolute;right:3.2%;top:10%;background:var(--lime);border-radius:50%;border:2px dashed;outline:5px solid var(--lime);width:10%;aspect-ratio:1;display:grid;align-content:center;text-align:center;transform:rotate(12deg);font:bold min(1vw,15px) monospace}
+.sticker strong{font:bold min(3.4vw,52px)/1 Arial;letter-spacing:-.09em}
+.row{justify-content:space-between;gap:10px}
+.tools{padding-top:34px}
+h2{font-size:clamp(30px,3vw,48px);letter-spacing:-.065em}
+sup{font:14px monospace;vertical-align:top;letter-spacing:0}
+.search{margin-left:auto;border:1px solid var(--rule);border-radius:36px;padding-left:15px}
+.search input{width:215px;background:none;border:none}
+.tools select{border-radius:40px;background:transparent}
+#filters{gap:7px;margin:18px 0 24px}
+#filters button{min-height:38px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:38px 22px}
+.sleeve{position:relative;margin-bottom:16px}
+.art,.art svg{display:block;width:100%;padding:0;aspect-ratio:1;border-radius:5px}
+.art:hover{transform:rotate(-2deg);box-shadow:0 12px 18px #1112}
+.like,.close{position:absolute;right:10px;top:10px;border-radius:50%;width:44px;padding:0;background:var(--paper)}
+.like[aria-pressed=true] svg{fill:var(--red)}
+h3{font-size:23px;letter-spacing:-.045em;margin:5px 0}
+.price{justify-content:flex-start;margin:10px 0 14px;flex-wrap:wrap}
+s,p{color:#595951;font-size:14px}
+em,.green{color:#176342;font:700 13px Arial}
+.wide{width:100%;min-height:48px}
+footer{position:fixed;bottom:0;background:var(--paper);border-top:1px solid var(--rule);padding:8px;text-align:center;left:0;right:0;font:12px monospace;z-index:3}
+.link{padding:0;text-decoration:underline;text-underline-offset:4px}
+.split{display:grid;grid-template-columns:1.6fr 1fr;gap:5%;align-items:start}
+.panel,.banner,dialog{background:white;padding:24px;border-radius:16px;border:1px solid var(--rule);margin-bottom:16px}
+.banner,.check{background:var(--lime);font-weight:bold}
+.summary{position:sticky;top:16px}
+.summary h3.row{border-top:1px solid var(--rule);padding-top:18px}
+p{margin:15px 0;line-height:1.45}
+.line{gap:18px;padding:18px 0;border-top:1px solid var(--rule)}
+.line svg{width:24%;max-width:140px;flex:none}
+.line div:last-child{margin-left:auto;display:grid;justify-items:end}
+.line p{margin:5px 0}
+.step{width:126px}
+.step button{font-size:18px;padding:0;width:40px}
+.narrow,.empty{max-width:620px;margin:0 auto}
+.empty,.done{text-align:center}
+.empty{grid-column:1/-1;padding:50px 0}
+.empty i,.check{margin:0 auto 18px;width:82px}
+.ticket small{background:var(--lime);padding:4px;display:inline-block}
+.ticket{margin:16px 0;border-left:5px solid var(--red)}
+form.row input{min-width:0;flex:1}
+label:not(.search){display:block;font-size:14px;font-weight:bold;margin:15px 0}
+label:not(.search) :is(input,select){display:block;width:100%;margin-top:7px;font-weight:400}
+#fields button{margin:5px 0;padding:0 12px}
+[role=alert]{color:#af2411}
+dialog{margin:auto;width:min(92%,400px);color:inherit}
+dialog svg{width:55%;margin-bottom:14px}
+dialog::backdrop{background:#101008aa}
+aside:not(:empty){position:fixed;left:50%;transform:translateX(-50%);bottom:50px;background:#141414;color:white;padding:10px 20px;border-radius:14px;white-space:normal;width:max-content;max-width:90%;z-index:4}
+aside button{color:var(--lime)}
+.check{font-size:46px;animation:pop .55s ease-out}
+@keyframes pop{from{transform:scale(.1) rotate(-60deg)}70%{transform:scale(1.15)}}
+@media(max-width:900px){
+#grid{grid-template-columns:repeat(3,1fr)}
+.split{grid-template-columns:1fr;gap:16px}
+#order+.summary{position:static;padding-bottom:70px}
+#pay{position:fixed;bottom:31px;left:0;border-radius:0;min-height:58px;z-index:2}
+#order{padding-bottom:48px}
+}
+@media(max-width:710px){
+header{height:68px;gap:8px}nav{display:none}.mobile{display:flex;margin-left:auto;padding:0 8px}
+.logo{font-size:28px}i{width:32px}.dark{padding:0 15px}
+.hero{padding:22px 5%;height:clamp(286px,72vw,370px)}
+.hero small{font-size:10px}.hero h1{font-size:clamp(51px,13vw,78px);margin:20px 0}
+.disc{width:76%;right:-21%;top:88%}.disc div{font-size:6vw}.disc small{font-size:1.25vw;letter-spacing:0}
+.sticker{width:16%;top:7%;right:6%;font-size:1.7vw}.sticker strong{font-size:5vw}
+.hero button{position:absolute;bottom:22px;font-size:12px;padding:0 12px}
+.tools{flex-wrap:wrap;padding-top:20px}.search{order:3;width:100%}.search input{flex:1;min-width:0}
+#filters{gap:4px;flex-wrap:wrap;margin:12px 0 16px}#filters button{font-size:12px;padding:0 10px}
+#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+.like{right:5px;top:5px;min-height:36px;width:36px}
+h3{font-size:19px}.price{font-size:14px;gap:5px}s,em{font-size:11px}
+article small{font-size:10px;letter-spacing:.5px}.panel,.banner{padding:16px}
+.line{font-size:14px;gap:8px}.line select{padding:0 5px;width:122px}
+.line svg{width:22%}.line p{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{header,footer,button{display:none}}
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".61" numOctaves="3" stitchTiles="stitch"/></filter></svg>
+<header></header>
+<main><div class="loading">Loading records…</div></main>
+<footer>Made with ❤️ by Lakshya Chourasia</footer>
+<dialog></dialog><aside role="status"></aside>
+<script>const albums=[
+ ['Solar Drift','Mira Sen','Electronic',799,999],
+ ['Blue Hour','The Empties','Jazz',1299,1999],
+ ['Petal Talk','June Radio','Indie',899,1199],
+ ['After Dark','Noir Club','Soul',1499,2499],
+ ['Signal Loss','Static Field','Electronic',999,1299],
+ ['Daybreak','Ira West','Soul',699,999],
+ ['In Transit','Late Train','Jazz',1599,1999],
+ ['Wild Honey','Hollow Tree','Indie',899,1499],
+ ['Orbit','Minor Axis','Electronic',1899,2299],
+ ['Soft Shapes','Lila Rose','Soul',999,1599],
+ ['Night Swim','Aman Trio','Jazz',749,999],
+ ['Somewhere','Two Birds','Indie',1199,1999]
+].map(([name,artist,genre,price,mrp],id)=>({id,name,artist,genre,price,mrp,off:Math.round(100-price*100/mrp)}))
+const offers=[
+ ['SPIN10',500,10,200],['SIDE200',1200,0,200],['GROOVE15',1800,15,450],
+ ['DEEP500',3000,0,500],['CRATE20',4500,20,1200],['ENCORE',0,0,100,'2025-01-01']
+].map(([code,min,percent,max,end='2030-12-31'])=>({code,min,percent,max,end}))
+const money=n=>'₹'+n.toLocaleString('en-IN')
+function evaluate(c,sum){
+ const reason=Date.now()>Date.parse(c.end+'T23:59:59+05:30')?'Offer expired':sum<c.min?'Add '+money(c.min-sum)+' more to unlock':''
+ return {...c,reason,value:reason?0:c.percent?Math.min(c.max,Math.floor(sum*c.percent/100)):c.max}
+}
+function quote(bag,code){
+ const total=key=>bag.reduce((s,i)=>s+i.qty*albums[i.id][key],0)
+ const sum=total('price'),mrp=total('mrp'),fee=sum>999||!sum?0:49
+ const deals=offers.map(c=>evaluate(c,sum)).sort((a,b)=>b.value-a.value)
+ const active=deals.find(c=>c.code===code&&c.value)
+ const saving=active?.value||0
+ return {sum,mrp,fee,deals,active,saving,due:sum+fee-saving}
+}
+function add(bag,id,color,qty=1){
+ const line=bag.find(i=>i.id===id&&i.color===color)
+ if(line) line.qty+=qty
+ else bag.push({id,color,qty})
+}
+</script><script>function cover(id){
+ const a=albums[id], [paper,ink,accent]=[
+ ['#ff5425','#211916','#ffdf91'],['#1833bd','#faf2db','#8abfff'],['#ffafce','#d51d26','#ffde26'],['#161418','#dbfb52','#ff693c'],
+ ['#c6fe54','#222','#fff'],['#ffdb69','#b31627','#f88944'],['#dce0d3','#192020','#ff4012'],['#df4521','#ffeaaa','#1a352c'],
+ ['#adcaff','#030c31','#fff'],['#a2223a','#f7bfba','#ff7421'],['#103738','#58ece3','#eeffff'],['#6e449b','#ffd281','#ec6d5e']
+ ][id]
+ const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ const art=[
+ ()=>'<circle cx="200" cy="184" r="103" fill="'+accent+'"/>'+repeat(35,i=>'<path d="M-5 '+(192+i*6)+' Q110 '+(315-i*2)+' 210 '+(190+i*5)+' T410 '+(175+i*7)+'" fill="none" stroke="'+ink+'" stroke-width="5"/>'),
+ ()=>repeat(18,i=>'<ellipse cx="200" cy="220" rx="162" ry="68" fill="none" stroke="'+ink+'" stroke-width="4" transform="rotate('+i*10+' 200 220)"/>'),
+ ()=>repeat(10,i=>'<ellipse cx="200" cy="122" rx="49" ry="106" transform="rotate('+i*36+' 200 218)"/>')+'<circle cx="200" cy="218" r="52" fill="'+accent+'"/>',
+ ()=>repeat(70,i=>'<rect x="'+(25+i*5)+'" y="'+(230-100*Math.sin(i*.053)**2-40*Math.cos(i*.17))+'" width="3" height="'+(34+100*Math.sin(i*.095)**2)+'" transform="skewY(-6)"/>')
+ ][(id+Math.floor(id/4))%4]()
+ return '<svg role="img" aria-label="'+a.name+' sleeve" viewBox="0 0 400 400" style="background:'+paper+';fill:'+ink+'"><g transform="rotate('+[0,12,-15][Math.floor(id/4)]+' 200 210)">'+art+'</g><text x="18" y="59" font-size="54" font-family="Georgia" font-style="italic" font-weight="bold">'+a.name+'</text><text x="20" y="382" font-family="monospace" font-size="15" letter-spacing="2">'+a.artist.toUpperCase()+'</text><text x="316" y="382" font-size="14">SB / '+(id+1).toString().padStart(2,'0')+'</text><rect width="400" height="400" filter="url(#grain)" opacity=".26"/></svg>'
+}
+</script><script>const $=s=>document.querySelector(s)
+const main=$('main'),modal=$('dialog')
+const colors=['Carbon black','Cherry red','Clear smoke']
+const icon=(d)=>`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
+const heart=icon('M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z')
+const bagIcon=icon('M4 7H20L21 21H3ZM8 9V6A4 4 0 0 1 16 6V9')
+let state={bag:[],likes:[],code:''}
+try{Object.assign(state,JSON.parse(localStorage.sideB||'{}'))}catch{}
+let {bag,likes}=state, page='shop',genre='All',search='',sort=0,receipt,busy=false,timer
+function sync(){
+ const q=quote(bag,state.code)
+ if(state.code&&!q.active){state.code='';notice('Coupon removed. This bag no longer qualifies.')}
+ try{localStorage.sideB=JSON.stringify(state)}catch{}
+ $('header').innerHTML=`<button class="logo" onclick="home()" aria-label="Side B home"><i></i>Side B</button>
+ <nav><button onclick="home()" class="${page==='shop'?'on':''}">Records</button><button onclick="go('saved')" class="${page==='saved'?'on':''}">Wishlist</button></nav>
+ <button class="mobile" aria-label="Wishlist" onclick="go('saved')">${heart}</button>
+ <button class="dark" onclick="go('bag')">${bagIcon} Bag <b>${bag.reduce((s,i)=>s+i.qty,0)}</b></button>`
+ return q
+}
+function notice(msg){
+ clearTimeout(timer);$('aside').innerHTML=msg
+ timer=setTimeout(()=>$('aside').replaceChildren(),3500)
+}
+function home(){genre='All';search='';sort=0;go('shop')}
+function go(next){
+ if(busy)return
+ if(page==='success'&&next!=='success'){bag.length=0;state.code=''}
+ page=next
+ const q=sync()
+ main.innerHTML=page==='shop'||page==='saved'?listing():page==='bag'?basket(q):page==='deals'?coupons(q):page==='pay'?checkout(q):success()
+ if($('#grid'))results()
+ if(page==='pay')methodUI()
+ scrollTo(0,0)
+ $('h1')?.focus({preventScroll:true})
+}
+const empty=(title,desc)=>`<section class="empty"><i></i><h2>${title}</h2><p>${desc}</p><button class="dark" onclick="home()">Browse all records →</button></section>`
+function listing(){
+ return `${page==='shop'?`<section class="hero">
+ <div class="disc"><div>Side B<small>STEREO • 33⅓ RPM</small></div></div>
+ <span class="sticker">UP TO<strong>40%</strong>OFF</span>
+ <small>● &nbsp; STAFF PICKS &nbsp; / &nbsp; VOL. 01</small>
+ <h1 tabindex="-1">Heavy<br>Rotation<span>.</span></h1>
+ <button class="white" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Shop the collection &nbsp; ↓</button>
+ </section>`:'<h1 tabindex="-1">Wishlist</h1>'}
+ <section id="catalog"><div class="row tools"><h2>${page==='saved'?'Saved records':'All records'} <sup id="count"></sup></h2>
+ <label class="search">${icon('M17 17L22 22M19 10.5A8.5 8.5 0 1 1 2 10.5A8.5 8.5 0 1 1 19 10.5')}<input type="search" aria-label="Search records" placeholder="Search artist or album" oninput="search=this.value;results()"></label>
+ <select aria-label="Sort records" onchange="sort=this.selectedIndex;results()">${['Featured','Price ↑','Price ↓','Discount ↓'].map((x,i)=>`<option ${i===sort?'selected':''}>${x}</option>`).join('')}</select></div>
+ <div id="filters"></div><div id="grid"></div></section>`
+}
+function results(){
+ $('.search input').value=search
+ $('#filters').innerHTML=['All','Electronic','Jazz','Indie','Soul'].map(g=>`<button aria-pressed="${g===genre}" onclick="genre='${g}';results()">${g}</button>`).join('')
+ const items=albums.filter(a=>(page==='shop'||likes.includes(a.id))&&(genre==='All'||genre===a.genre)&&(a.artist+' '+a.name).toLowerCase().includes(search.toLowerCase().trim()))
+ items.sort([()=>0,(a,b)=>a.price-b.price,(a,b)=>b.price-a.price,(a,b)=>b.off-a.off][sort])
+ $('#count').textContent=items.length
+ $('#grid').innerHTML=items.map(a=>`<article>
+ <div class="sleeve"><button class="art" aria-label="Choose ${a.name} pressing" onclick="pick(${a.id})">${cover(a.id)}</button><button class="like" aria-label="Save ${a.name}" aria-pressed="${likes.includes(a.id)}" onclick="like(${a.id})">${heart}</button></div>
+ <small>${a.artist}</small><h3>${a.name}</h3>
+ <div class="row price"><strong>${money(a.price)}</strong><s>${money(a.mrp)}</s><em>${a.off}% off</em></div>
+ <button class="outline wide" onclick="pick(${a.id})">＋ Add to bag</button></article>`).join('')||empty(page==='saved'&&!likes.length?'No favourites yet':'No matches','Try another artist or explore the full collection.')
+}
+function like(id){
+ if(likes.includes(id))likes.splice(likes.indexOf(id),1)
+ else likes.push(id)
+ sync();results()
+}
+function options(current=0){return colors.map((c,i)=>`<option value="${i}" ${i===current?'selected':''}>${c}</option>`).join('')}
+function pick(id){
+ const a=albums[id]
+ modal.innerHTML=`<button class="close" aria-label="Close" onclick="modal.close()">×</button>${cover(id)}<h2>${a.name}</h2><p>${a.artist} · 12″ LP</p><label>Vinyl colour<select id="variant">${options()}</select></label><button class="dark wide" onclick="add(bag,${id},+$('#variant').value);modal.close();sync();notice('Added to bag <button onclick=&quot;go(\\'bag\\')&quot;>View bag →</button>')">Add to bag · ${money(a.price)}</button>`
+ modal.showModal()
+}
+
+</script><script>const back=(target,label)=>`<button class="link" onclick="go('${target}')">← ${label}</button>`
+function breakdown(q,pay=false){
+ return `<section class="panel summary"><h3>Order summary</h3>
+ ${[['Total MRP',money(q.mrp)],['Record discounts','−'+money(q.mrp-q.sum)],['Coupon discount','−'+money(q.saving)],['Delivery',q.fee?money(q.fee):'Free']].map(([k,v])=>`<p class="row">${k}<strong>${v}</strong></p>`).join('')}
+ <h3 class="row">Amount payable <span>${money(q.due)}</span></h3>
+ <p class="green">You’re saving ${money(q.mrp-q.sum+q.saving)}</p>
+ ${pay?`<button form="order" disabled id="pay" class="dark wide">Pay ${money(q.due)}</button>`:`<button class="dark wide" onclick="go('pay')">Checkout · ${money(q.due)} →</button>`}</section>`
+}
+function lines(items,edit=false){
+ return items.map(({id,color,qty},i)=>`<div class="line">${cover(id)}<div><strong>${albums[id].name}</strong><p>${albums[id].artist}</p>
+ ${edit?`<select aria-label="${albums[id].name} colour" onchange="change(${i},0,+this.value)">${options(color)}</select>
+ <div class="row step"><button aria-label="Decrease" ${qty===1?'disabled':''} onclick="change(${i},-1)">−</button>${qty}<button aria-label="Increase" onclick="change(${i},1)">+</button></div>`:`${colors[color]} × ${qty}`}</div>
+ <div><strong>${money(albums[id].price*qty)}</strong>${edit?`<button class="link" onclick="change(${i},-${qty})">Remove</button>`:''}</div></div>`).join('')
+}
+function change(index,delta,color){
+ const item=bag[index]
+ if(color!==undefined){bag.splice(index,1);add(bag,item.id,color,item.qty)}
+ else if(!(item.qty+=delta))bag.splice(index,1)
+ sync();main.innerHTML=basket(quote(bag,state.code))
+}
+function basket(q){
+ return `${back('shop','Records')}<h1 tabindex="-1">Your bag</h1>${!bag.length?empty('Your turntable awaits','Pick a record to get started.'):`<div class="split"><section>
+ <div class="banner">${q.fee?'Add '+money(1000-q.sum)+' more for free delivery':'✓ Free delivery unlocked'}</div>
+ ${lines(bag,true)}
+ <div class="row panel">${q.active?`<strong>${state.code} applied</strong><button class="link" onclick="state.code='';go('bag')">Remove</button>`:'Have a coupon?'}<button class="outline" onclick="go('deals')">${q.active?'Change':'See offers'} →</button></div></section>${breakdown(q)}</div>`}`
+}
+function apply(code){
+ const d=quote(bag).deals.find(c=>c.code===code.trim().toUpperCase())
+ if(!d||d.reason){$('#error').textContent=d?.reason||'Code not recognised. Try one of the offers below.';return}
+ state.code=d.code;go('bag')
+}
+function coupons(q){
+ return `${back('bag','Bag')}<h1 tabindex="-1">Coupons</h1><section class="narrow">
+ <form class="row" onsubmit="event.preventDefault();apply($('#code').value)"><input id="code" required aria-label="Coupon code" placeholder="Enter coupon code"><button class="dark">Apply</button></form><p role="alert" id="error"></p>
+ ${['Available','Unavailable'].map((title,i)=>`<h2>${title}</h2>`+(q.deals.filter(c=>!!c.reason===!!i).map(c=>`<div class="panel ticket"><small>${c.code} ${c===q.deals[0]&&c.value?' · BEST OFFER':''}</small>
+ <h3>${c.percent?c.percent+'% off up to '+money(c.max):money(c.max)+' off'}</h3><p>Save on any pressing from ${money(c.min)} · Ends ${c.end}</p>
+ ${c.reason?`<strong>${c.reason}</strong>`:`<button class="dark" onclick="apply('${c.code}')">Apply · Save ${money(c.value)}</button>`}</div>`).join('')||'<p>No offers in this group.</p>')).join('')}</section>`
+}
+
+</script><script>let addresses=['Studio 4, Sample Lane, Bhopal 462001'],selected=0
+const banks=['HDFC Bank','ICICI Bank','State Bank of India','Axis Bank','Bank of Baroda','Canara Bank','IDFC FIRST Bank','Kotak Mahindra Bank','Punjab National Bank','Union Bank','Yes Bank']
+const cards={'4111111111111111':'Visa','5555555555554444':'Mastercard','6070000000000000':'RuPay'}
+function checkout(q){
+ return `${back('bag','Bag')}<h1 tabindex="-1">Checkout</h1><div class="split"><form id="order" autocomplete="off" onsubmit="event.preventDefault();place()" oninput="validate()">
+ <section class="panel"><h3>Delivery address</h3><label>Saved addresses<select id="address" onchange="selected=this.selectedIndex"></select></label><button type="button" class="link" onclick="newAddress()">＋ Add address</button></section>
+ <section class="panel"><h3>Payment</h3><p>Simulation only. Use fictional details.</p>
+ <label>Payment method<select id="method" onchange="methodUI()"><option>UPI</option><option>Card</option><option>Net banking</option><option ${q.due>=5000?'disabled':''}>Cash on delivery</option></select></label>
+ <div id="fields"></div><p id="message" role="alert"></p>
+ ${q.due>=5000?'<p>Cash on delivery is available below ₹5,000.</p>':''}</section>
+ <details><summary>View records</summary>${lines(bag)}</details></form>${breakdown(q,true)}</div>`
+}
+function newAddress(){
+ modal.innerHTML=`<form id="new" autocomplete="off"><h2>Add address</h2><p>Use a sample address.</p><label>Street and house<input required pattern=".*\\S.{4,}" maxlength="80"></label><label>City<input required pattern="[A-Za-z ]{2,40}"></label><label>PIN code<input required inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6"></label><button class="dark">Save address</button><button type="button" onclick="modal.close()">Cancel</button></form>`
+ $('#new').onsubmit=e=>{
+  e.preventDefault()
+  const parts=[...modal.querySelectorAll('input')].map(x=>x.value.trim())
+  if(parts.some(p=>!p))return
+  addresses.push(parts.join(', '));selected=addresses.length-1;fillAddresses();modal.close()
+ }
+ modal.showModal()
+}
+function fillAddresses(){
+ $('#address').replaceChildren(...addresses.map(a=>new Option(a)))
+ $('#address').selectedIndex=selected
+}
+const choices=(list,id)=>list.map(x=>`<button class="outline" type="button" onclick="$('#${id}').value='${x}';validate()">${x}</button>`).join(' ')
+function methodUI(){
+ fillAddresses()
+ $('#message').textContent=''
+ $('#fields').innerHTML=[
+ `<label>UPI app<select id="app"><option>Google Pay</option><option>PhonePe</option><option>Paytm</option></select></label><label>UPI ID<input id="upi" required placeholder="demo@upi" pattern="[a-zA-Z0-9][a-zA-Z0-9.\\-_]{1,63}@[A-Za-z]{2,32}"></label><p>Try demo@upi or fail@upi to simulate a decline.</p>`,
+ `<p>Choose a demo number. Only these numbers work.</p>${Object.entries(cards).map(([n,b])=>`<button type="button" class="outline" onclick="$('#number').value='${n}';validate()">${b}</button>`).join(' ')}
+ <label>Test number <span id="brand"></span><input required id="number" inputmode="numeric" maxlength="19"></label>
+ <label>Expiry MM/YY<input required id="expiry" placeholder="12/32" inputmode="numeric" maxlength="5"></label>
+ <label>Test CVV (123)<input required type="password" inputmode="numeric" maxlength="3" pattern="123" autocomplete="new-password"></label>
+ <label>Name on test card<input required pattern="[a-zA-Z][a-zA-Z .]{1,49}" placeholder="Demo Buyer"></label>`,
+ `${choices(banks.slice(0,3),'bank')}<label>All demo banks<select required id="bank"><option value="">Choose bank</option>${banks.map(b=>`<option>${b}</option>`).join('')}</select></label>`,
+ '<p>Pay the courier when your records arrive.</p>'
+ ][$('#method').selectedIndex]
+ validate()
+}
+function validate(){
+ const num=$('#number')
+ let hint=''
+ if(num){
+  const digits=num.value.replace(/\D/g,'').slice(0,16)
+  num.value=digits.replace(/(.{4})(?=.)/g,'$1 ')
+  $('#brand').textContent=cards[digits]||''
+  num.setCustomValidity(cards[digits]?'':'Select a test number')
+  const exp=$('#expiry'),raw=exp.value.replace(/\D/g,'').slice(0,4)
+  exp.value=raw.replace(/^(\d\d)(\d)/,'$1/$2')
+  const month=+raw.slice(0,2)
+  exp.setCustomValidity(raw.length===4&&month>0&&month<=12&&new Date(2000+Number(raw.slice(2)),month)>new Date()?'':'Enter a future expiry')
+  if(digits&&!cards[digits])hint='Choose one of the three test numbers.'
+  else if(raw.length===4&&!exp.validity.valid)hint='Use a valid, unexpired month and year.'
+ }
+ if($('#upi')?.value&&!$('#upi').validity.valid)hint='Use a UPI ID like demo@upi.'
+ $('#message').textContent=hint
+ const btn=$('#pay'),cod=$('#method').selectedIndex===3,due=quote(bag,state.code).due
+ btn.disabled=busy||!$('#order').checkValidity()||(cod&&due>=5000)
+ btn.textContent=(cod?'Place order · ':'Pay ')+money(due)
+}
+function place(){
+ if(busy)return
+ validate()
+ if($('#pay').disabled)return
+ busy=true
+ const method=$('#method').value,fail=$('#upi')?.value.toLowerCase()==='fail@upi'
+ const detail=$('#brand')?.textContent||$('#bank')?.value||$('#app')?.value
+ $('#pay').disabled=true;$('#pay').textContent='Processing…'
+ $('#order').inert=true
+ setTimeout(()=>{
+  busy=false
+  if(fail){$('#order').inert=false;validate();$('#message').textContent='Payment declined. No money moved. Try demo@upi.';$('#upi').focus();return}
+  const now=new Date(),eta=new Date()
+  eta.setDate(now.getDate()+5)
+  receipt={id:'SB-'+now.getTime().toString(36).toUpperCase(),date:now.toLocaleString('en-IN'),eta:eta.toLocaleDateString('en-IN',{dateStyle:'long'}),method:method+(detail?' · '+detail:''),amount:quote(bag,state.code).due,items:bag.slice()}
+  bag.length=0;state.code='';go('success')
+ },1400)
+}
+function success(){
+ const r=receipt
+ return `<section class="narrow done"><div class="check">✓</div><h1 tabindex="-1">Order confirmed</h1><p>${r.id} · ${r.date}</p>
+ <section class="panel"><h3>${r.method.startsWith('Cash')?'Due on delivery':'Paid (demo)'} · ${money(r.amount)}</h3><p>${r.method}</p><strong>Estimated delivery · ${r.eta}</strong>${lines(r.items)}</section>
+ <button class="dark wide" onclick="home()">Continue shopping →</button><button class="link" onclick="print()">Print / save receipt</button></section>`
+}
+sync()
+setTimeout(home,220)
+
+</script>
+</body></html>

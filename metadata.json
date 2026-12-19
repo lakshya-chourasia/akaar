@@ -1,0 +1,6 @@
+{
+  "name": "Aakaar — Precision Objects & Studio Hardware",
+  "description": "An editorial storefront and five-screen checkout flow for tactile studio audio, architectural lighting, and precision desk objects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
