@@ -89,7 +89,9 @@ export function evaluateCoupon(
     };
   }
 
-  if (coupon.isExpired) {
+  // Coupons remain valid through the printed date in India.
+  const end = Date.parse(coupon.expiry + ' 23:59:59 GMT+0530');
+  if (coupon.isExpired || !Number.isFinite(end) || Date.now() > end) {
     return {
       coupon,
       available: false,
@@ -301,8 +303,8 @@ export function validateCardDetails(input: {
   } else {
     const mm = Number(expiryMatch[1]);
     const yy = 2000 + Number(expiryMatch[2]);
-    const nowYear = input.referenceYear ?? 2026;
-    const nowMonth = input.referenceMonth ?? 12;
+    const nowYear = input.referenceYear ?? new Date().getFullYear();
+    const nowMonth = input.referenceMonth ?? new Date().getMonth() + 1;
     if (mm < 1 || mm > 12) {
       errors.expiry = 'Month must be between 01 and 12.';
     } else if (yy < nowYear || (yy === nowYear && mm < nowMonth)) {
@@ -350,5 +352,5 @@ export function validateAddress(
 
 export function createOrderId(seed: number = Date.now()): string {
   const tail = String(seed % 10000).padStart(4, '0');
-  return `AKR-2026-${tail}`;
+  return `AKR-${new Date(seed).getFullYear()}-${tail}`;
 }

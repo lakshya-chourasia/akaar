@@ -15,7 +15,17 @@ import {
   validateManualCouponCode,
   validateUPI,
 } from './commerce';
-import { COUPONS, PRODUCTS } from '../data/catalog';
+import { COUPONS as catalogOffers, PRODUCTS } from '../data/catalog';
+
+const COUPONS = catalogOffers.map(c => ({ ...c, expiry: '31 Dec 2099' }));
+
+test('date expiry blocks a coupon even without a manual flag', () => {
+  const item = PRODUCTS[0];
+  const lines = resolveBagLines([{ productId: item.id, variantId: item.variants[0].id, quantity: 1 }], PRODUCTS);
+  const expired = { ...COUPONS[0], expiry: '01 Jan 2001' };
+  assert.equal(evaluateCoupon(expired, lines, 12499).available, false);
+  assert.equal(calculateBagTotals(lines, expired).couponDiscount, 0);
+});
 
 test('formatINR formats Indian currency grouping cleanly', () => {
   assert.equal(formatINR(0), '₹0');
