@@ -1,5 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
-import { AccountModal } from './components/AccountModal';
+import { useEffect } from 'react';
 import { OfflineIndicator, PWAInstallButton } from './components/AndroidPwaControls';
 import { BagScreen } from './components/BagScreen';
 import { CheckoutScreen } from './components/CheckoutScreen';
@@ -8,36 +7,11 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { HeaderAndRail } from './components/HeaderAndRail';
 import { ProductListingScreen } from './components/ProductListingScreen';
 import { SuccessScreen } from './components/SuccessScreen';
-import { useFirebaseAccount } from './hooks/useFirebaseAccount';
 import { usePersistentStore } from './hooks/usePersistentStore';
 import type { OrderReceipt } from './types/store';
 
 function StorefrontApp() {
   const store = usePersistentStore();
-  const [accountModalOpen, setAccountModalOpen] = useState(false);
-
-  const syncSnapshot = useMemo(
-    () => ({
-      wishlistIds: store.wishlistIds,
-      bagItems: store.bagItems,
-      addresses: store.addresses,
-      selectedAddressId: store.selectedAddressId,
-      lastPaymentMethod: store.lastPaymentMethod,
-      deliverySlot: store.deliverySlot,
-      appliedCouponCode: store.appliedCouponCode,
-    }),
-    [
-      store.wishlistIds,
-      store.bagItems,
-      store.addresses,
-      store.selectedAddressId,
-      store.lastPaymentMethod,
-      store.deliverySlot,
-      store.appliedCouponCode,
-    ]
-  );
-
-  const account = useFirebaseAccount(syncSnapshot, store.hydrateFromCloud);
 
   // Guard invalid direct landing states cleanly
   useEffect(() => {
@@ -62,21 +36,17 @@ function StorefrontApp() {
 
   const handleOrderComplete = (orderReceipt: OrderReceipt) => {
     store.completeOrderAndClearBag(orderReceipt);
-    void account.recordOrder(orderReceipt);
   };
 
   const hasBottomMobileBar =
     (store.screen === 'bag' && store.bagLines.length > 0) || store.screen === 'checkout';
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#F8F6EF] text-[#191914]">
+    <div className="min-h-dvh pb-8 flex flex-col bg-[#F8F6EF] text-[#191914]">
       <HeaderAndRail
         activeScreen={store.screen}
         bagCount={store.totals.itemCount}
-        user={account.user}
-        profile={account.profile}
         onNavigate={store.setScreen}
-        onOpenAccount={() => setAccountModalOpen(true)}
       />
 
       <main className="flex-1">
@@ -138,8 +108,6 @@ function StorefrontApp() {
             onChangeDeliverySlot={store.setDeliverySlot}
             onBackToBag={() => store.setScreen('bag')}
             onOrderComplete={handleOrderComplete}
-            accountName={account.profile?.displayName || account.user?.displayName || ''}
-            accountPhone={account.profile?.phone || ''}
           />
         )}
 
@@ -177,22 +145,10 @@ function StorefrontApp() {
         </div>
       </footer>
 
-      <AccountModal
-        open={accountModalOpen}
-        onClose={() => setAccountModalOpen(false)}
-        user={account.user}
-        profile={account.profile}
-        orders={account.orders}
-        authBusy={account.authBusy}
-        authError={account.authError}
-        onClearError={account.clearAuthError}
-        onSignInGoogle={account.signInWithGoogle}
-        onSignUpEmail={account.signUpWithEmail}
-        onSignInEmail={account.signInWithEmail}
-        onUpdateDetails={account.updateAccountDetails}
-        onSignOut={account.signOutAccount}
-      />
 
+      <div className="fixed inset-x-0 bottom-0 z-40 bg-[#F8F6EF] border-t border-[#CBC9BE] text-center text-xs py-1.5">
+        Made with ❤️ by Lakshya Chourasia
+      </div>
       <OfflineIndicator />
     </div>
   );
