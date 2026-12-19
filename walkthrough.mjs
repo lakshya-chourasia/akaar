@@ -20,7 +20,12 @@ async function capture(width,height) {
   const pause = ()=>p.waitForTimeout(desktop ? 3850 : 850)
   async function shot(name) {
     await pause()
-    await p.screenshot({path:'media/'+width+'-'+name+'.png',fullPage:true})
+    // Full-page captures otherwise pin sticky bars across the middle of the document.
+    // The video and layout checks retain the interactive positioning.
+    await p.screenshot({
+      path:'media/'+width+'-'+name+'.png', fullPage:true,
+      style:'.sticky, .fixed.inset-x-0.bottom-0 {position: static !important;}'
+    })
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflows')
   }
   async function total(amount) {
