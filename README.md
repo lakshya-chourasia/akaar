@@ -4,6 +4,14 @@
 
 A responsive checkout prototype for Quickeee by Lakshya Chourasia. Fourteen objects span audio, lighting and everyday desk tools. Choose a finish, edit quantities, compare offers, select delivery and complete a simulated payment. Use fictional details only.
 
+## Submission materials
+
+- [Download the narrated checkout demo (MP4, 64 seconds)](https://raw.githubusercontent.com/lakshya-chourasia/akaar/main/Aakaar-Narrated.mp4)
+- [English captions](./Aakaar-English.srt)
+- [Download all ten screenshots](https://raw.githubusercontent.com/lakshya-chourasia/akaar/main/Aakaar-Screenshots.zip)
+
+The recording follows the desktop checkout with a synthetic Indian English voiceover and optional subtitles. The screenshots show all five screens at 1440 px and 360 px. For the full-page stills, sticky controls sit in the document flow to avoid covering content.
+
 ## Run locally
 
 Use Node 22.12+ and Bun 1.4. From the repository root run

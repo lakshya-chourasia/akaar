@@ -1,0 +1,39 @@
+1
+00:00:00,350 --> 00:00:07,703
+Welcome to Aakaar, a store for studio gear.
+Let's go from finding a product to placing an order.
+
+2
+00:00:08,350 --> 00:00:15,728
+I'll search for the Hex-01 brass pen.
+I can choose a finish right here, and add it to my bag.
+
+3
+00:00:17,100 --> 00:00:25,307
+One pen costs ₹749, plus delivery.
+When I add a second, delivery becomes free.
+
+4
+00:00:26,100 --> 00:00:31,466
+Here, the best offer is highlighted.
+It saves me ₹200.
+
+5
+00:00:32,600 --> 00:00:40,712
+An invalid code gives me an error.
+With the right code, my total drops to ₹1,298.
+
+6
+00:00:41,200 --> 00:00:47,914
+At checkout, I'll keep the saved address and
+standard delivery. Notice the total stays in view.
+
+7
+00:00:48,200 --> 00:00:56,314
+Pay stays disabled until I enter a valid UPI address.
+This is a simulation, so no money changes hands.
+
+8
+00:00:56,650 --> 00:01:02,855
+There's the order number and delivery date.
+Back in the store, my bag is empty.
